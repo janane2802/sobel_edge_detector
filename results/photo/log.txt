@@ -1,0 +1,9 @@
+Loaded C:/Users/Adminstrator/Pictures/11 (2).jpg: 1366x735
+Resized to 64x64, T=100; 1267 edge pixels expected
+Sent 4096 bytes in 0.04 s, waiting for reply...
+Received 4096 bytes (expected 4096)
+Pixels matched: 4096 / 4096
+Pixels mismatched: 0, missing: 0, extra: 0
+Saved input.png, board_output.png, golden_output.png, comparison.png in C:\Users\Adminstrator\edge-detector\results\photo
+PASS
+exit=0

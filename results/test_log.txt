@@ -1,0 +1,31 @@
+===== send_image.py COM4 (default image) =====
+Image: default, 255 edge pixels expected
+Sent 4096 bytes in 0.04 s, waiting for reply...
+Received 4096 bytes (expected 4096)
+Pixels matched: 4096 / 4096
+Pixels mismatched: 0, missing: 0, extra: 0
+PASS
+exit=0
+
+===== send_image.py COM4 --pattern2 =====
+Image: pattern2, 2402 edge pixels expected
+Sent 4096 bytes in 0.04 s, waiting for reply...
+Received 4096 bytes (expected 4096)
+Pixels matched: 4096 / 4096
+Pixels mismatched: 0, missing: 0, extra: 0
+PASS
+exit=0
+
+
+==============================================================================
+SUMMARY - hardware tests on Cmod A7 (top.bit), UART 115200 8N1, T=100
+==============================================================================
+1. PASS  4096 / 4096 matched, 0 mismatched  - Real photo (11 (2).jpg, 1366x735 -> 64x64)
+2. PASS  4096 / 4096 matched, 0 mismatched  - concentric_circles.png (512x512 -> 64x64)
+3. PASS  4096 / 4096 matched, 0 mismatched  - shapes.png (512x512 -> 64x64)
+4. PASS  4096 / 4096 matched, 0 mismatched  - checkerboard.png (512x512 -> 64x64)
+5. PASS  4096 / 4096 matched, 0 mismatched  - Synthetic default image (send_image.py)
+6. PASS  4096 / 4096 matched, 0 mismatched  - Synthetic pattern2 (send_image.py --pattern2)
+------------------------------------------------------------------------------
+6/6 tests PASS; 24576 / 24576 pixels matched overall
+Per-test logs and images (input / board / golden / comparison): results/<name>/
