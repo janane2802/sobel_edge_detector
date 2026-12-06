@@ -1,0 +1,25 @@
+# --- Vivado generated build junk ---
+*.cache/
+*.runs/
+*.sim/
+*.hw/
+*.ip_user_files/
+*.srcs/
+*.xpr
+vivado*.log
+vivado*.jou
+vivado_*.str
+.Xil/
+webtalk*.log
+webtalk*.jou
+usage_statistics_webtalk.html
+usage_statistics_webtalk.xml
+
+# --- build output (Vivado project dir, compiled simulations) ---
+# NOTE: the final reports/ folder (top.bit and the .rpt files) IS kept.
+build/
+
+# --- Python / tooling ---
+__pycache__/
+*.pyc
+.claude/
