@@ -36,6 +36,7 @@ UART host interface so you can send an image from a PC and get the edge map back
 | `constraints/` | `sobel_edge.xdc` (Cmod A7 pins and clock) |
 | `scripts/` | `build.tcl` (Vivado 2018.2 batch build) |
 | `reports/` | utilization and timing reports and the bitstream `top.bit` |
+| `results/` | hardware test logs and images (input, board output, golden output) |
 
 ## Requirements
 
@@ -128,9 +129,25 @@ a large margin.
 The line buffers and FIFO are built from flip-flops, not block RAM, which is fine at
 64 pixels wide.
 
-**Hardware:** with `reports/top.bit` programmed, the board's edge map for a checkerboard
-test image matched the golden model on all pixels (see the images above). Throughput is
-limited by the UART: a 4096-pixel frame takes about 0.36 s each way.
+**Hardware** (Cmod A7-35T programmed with `reports/top.bit`, UART 115200 8N1, T=100):
+all six tests pass, with every pixel matching the golden model (4096 / 4096 each,
+24576 / 24576 overall). Logs and images are in [`results/`](results/).
+
+| # | Test | Result | Pixels matched |
+|---|---|---|---|
+| 1 | Real photo (1366x735 resized to 64x64) | PASS | 4096 / 4096 |
+| 2 | `concentric_circles.png` | PASS | 4096 / 4096 |
+| 3 | `shapes.png` | PASS | 4096 / 4096 |
+| 4 | `checkerboard.png` | PASS | 4096 / 4096 |
+| 5 | Synthetic default image (`send_image.py`) | PASS | 4096 / 4096 |
+| 6 | Synthetic pattern 2 (`send_image.py --pattern2`) | PASS | 4096 / 4096 |
+
+`results/test_log.txt` has the full log and summary. Each real-image test has its own
+folder (`results/photo/`, `results/concentric_circles/`, `results/shapes/`,
+`results/checkerboard/`) with `log.txt`, `input.png`, `board_output.png`,
+`golden_output.png` and `comparison.png`.
+
+Throughput is limited by the UART: a 4096-pixel frame takes about 0.36 s each way.
 
 ## Notes
 
